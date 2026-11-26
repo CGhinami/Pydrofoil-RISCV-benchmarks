@@ -13,11 +13,11 @@ DTC ?= dtc
 
 CPPFLAGS := -nostdinc -undef -x assembler-with-cpp
 
-CPUS := 1 2 4
+PYDROFOIL_CPUS := 1 2 4 8
 
-# The vcml-pydrofoil platform is single-hart, so it only gets an x1 variant.
-PYDROFOIL_CPUS := 1
-
+# ${PYDROFOIL_CPUS:=.dtb} : It's Make's substitution reference, 
+# $(var:from=to), which replaces the suffix from with to in every word of var. 
+# Here from is empty, so it simply appends .dtb to each word
 OBJ += $(addprefix ${O}/pydrofoil-vp-x,${PYDROFOIL_CPUS:=.dtb})
 
 all: $(OBJ)

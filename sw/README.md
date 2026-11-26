@@ -46,7 +46,7 @@ To change the Linux kernel configuration, run instead [linux_menuconfig.sh](linu
 After the changes are saved, you need to run the build and install steps again. For this to be effective, run [build_linux.sh](linux/build_linux.sh), which only targets the changed files, avoiding the recompilation of the toolchain, the applications, C libraries etc. <br/>
 **DO NOT** edit the [files/config](linux/files/config) manually, use the [linux_menuconfig.sh](linux/linux_menuconfig.sh) script to do so
 
-*Note*: Changing options of a package that is already built and not called `linux` requires `make <pkg>-rebuild` (`linux-rebuild` is not a system-wide "rebuild" command, and Buildroot does not provide this option!). Changing the architecture, toolchain or C library, or removing a package, requires a clean build (`rm -rf linux/build`).
+*Note*: Changing options of a package that is already built and not called `linux` (so not settable via [linux_menuconfig.sh](linux/linux_menuconfig.sh)) requires `make <pkg>-rebuild` (`linux-rebuild` is not a system-wide "rebuild" command, and Buildroot does not provide this option!). Changing the architecture, toolchain or C library, or removing a package, requires a clean build (`rm -rf linux/build`).
 
 ## Adding a custom application
 

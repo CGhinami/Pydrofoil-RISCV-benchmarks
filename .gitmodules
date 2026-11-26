@@ -7,3 +7,6 @@
 [submodule "baremetal/riscv_tests"]
 	path = baremetal/riscv_tests
 	url = https://github.com/riscv-software-src/riscv-tests
+[submodule "sw/linux/apps/npb/src"]
+	path = sw/linux/apps/npb/src
+	url = https://github.com/llnl/NPB.git
